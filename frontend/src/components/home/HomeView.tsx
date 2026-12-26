@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import PostCard from "@/components/articles/PostCard";
 import MediaPanel, { type MediaFrame, type MediaImage } from "@/components/ui/MediaPanel";
@@ -27,11 +28,11 @@ const AREAS: {
     href: "/services",
     frame: "soft",
     image: {
-      src: "/images/me-coding-session.jpg",
-      alt: "Cătălin Milchiș typing on a laptop at a numbered workstation during a hands-on session",
-      width: 926,
-      height: 1200,
-      position: "50% 58%",
+      src: "/images/laptop_me.webp",
+      alt: "Cătălin Milchiș working on a laptop in a dark room",
+      width: 864,
+      height: 1152,
+      position: "50% 42%",
     },
   },
   {
@@ -57,14 +58,24 @@ const AREAS: {
     href: "/projects",
     frame: "soft",
     image: {
-      src: "/images/rf-antenna-lab.jpg",
-      alt: "Yagi antenna on a lab bench next to an RF generator and spectrum analyzer",
-      width: 738,
-      height: 1600,
-      position: "50% 43%",
+      src: "/images/rfuzz.webp",
+      alt: "RFuzz device with a dipole antenna on a workbench in front of oscilloscopes and radio gear",
+      width: 1344,
+      height: 756,
+      position: "40% 60%",
     },
   },
 ];
+
+const graphemes = new Intl.Segmenter("ro", { granularity: "grapheme" });
+
+/** Splits the display name into words of single characters, numbered across the whole name for the stagger. */
+function nameLetters(name: string) {
+  let index = 0;
+  return name.split(" ").map((word) =>
+    Array.from(graphemes.segment(word), ({ segment }) => ({ char: segment, index: index++ })),
+  );
+}
 
 export default function HomeView({
   cv,
@@ -77,19 +88,23 @@ export default function HomeView({
 }) {
   const { profile, contact } = cv;
   const [headingStart, ...headingRest] = HOME_HEADING.split(" & ");
-  const organizations = [
-    ...new Set([
-      ...cv.experience.map((job) => job.organization),
-      ...profile.memberOf,
-      profile.education.school,
-    ]),
-  ];
 
   return (
     <div className="home-page">
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__bg" aria-hidden />
         <SignalRibbon />
+        <div className="hero__portrait">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/home_me.webp"
+            alt={`Portrait of ${SITE_NAME}`}
+            width={864}
+            height={1152}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </div>
         <div className="hero__inner wrap">
           <div className="hero__copy">
             <h1 id="hero-title" className="hero__title">
@@ -98,10 +113,6 @@ export default function HomeView({
               </span>{" "}
               <span className="hero__line">{headingRest.join(" & ")}</span>
             </h1>
-            <p className="hero__intro">
-              I find the weak points in systems before attackers do. Software, networks, radios, embedded
-              hardware, industrial protocols and telecom platforms: I take them apart to see what they trust.
-            </p>
             <div className="btn-row">
               <Link href="/projects" className="btn btn-primary btn-lg">
                 View projects
@@ -113,7 +124,30 @@ export default function HomeView({
               </Link>
             </div>
           </div>
+          <p className="hero__name" aria-hidden>
+            {nameLetters(SITE_NAME).map((word) => (
+              <span key={word.map((letter) => letter.char).join("")} className="hero__name-word">
+                {word.map(({ char, index }) => (
+                  <span key={index} className="hero__char" style={{ "--i": index } as CSSProperties}>
+                    {char}
+                  </span>
+                ))}
+              </span>
+            ))}
+          </p>
         </div>
+      </section>
+
+      <section className="marquee" aria-label="Skills">
+        <ul className="marquee__track">
+          {profile.skills.map((skill) => (
+            <li key={skill} className="marquee__item">{skill}</li>
+          ))}
+          {/* Second copy makes the -50% loop seamless; screen readers get the list once. */}
+          {profile.skills.map((skill) => (
+            <li key={`${skill}-copy`} className="marquee__item" aria-hidden>{skill}</li>
+          ))}
+        </ul>
       </section>
 
       <div className="wrap home-sections">
@@ -180,14 +214,6 @@ export default function HomeView({
           </ul>
         </section>
 
-        <section className="orgs" aria-labelledby="orgs-title">
-          <h2 id="orgs-title" className="mono-label">worked &amp; studied with</h2>
-          <ul>
-            {organizations.map((name, index) => (
-              <li key={name} className={`wordmark wordmark--${index % 4}`}>{name}</li>
-            ))}
-          </ul>
-        </section>
       </div>
 
       {posts.length > 0 ? (

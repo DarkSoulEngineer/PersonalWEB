@@ -8,6 +8,14 @@ Updated: 2026-12-22
 - CV engine: cv.json validated by src/lib/cv-schema.ts at build; one summary source;
   Highlights block; Community & leadership section; print-hidden highlighted entries;
   one-page A4 PDF. Tests in scripts/cv.test.mjs + ts-loader.mjs. Node >= 22.15 (engines).
+- Home hero (2026-12-26): H1 + buttons top-left (intro paragraph removed at the owner's request),
+  one-line accent name (SITE_NAME, letter stagger) spanning the width, cutout portrait
+  public/images/home_me.webp (864x1152, alpha) centred in front of the name, bleeding off the bottom;
+  stacked layout below a 1000px container. Skills marquee (profile.skills) under the hero.
+
+- Area card photos (2026-12-26): cybersecurity = public/images/laptop_me.webp (864x1152),
+  RF & embedded = public/images/rfuzz.webp (1344x756). me-coding-session.jpg and rf-antenna-lab.jpg
+  are now unused (files kept).
 - Home: hero with SignalRibbon (canvas wave), theme-aware; focus cards with the owner's photos
   in public/images (cybersecurity: me-coding-session.jpg, telecom: telecom-tower.jpg,
   RF: rf-antenna-lab.jpg); contact block uses me-park-portrait.jpg. Project cards (home, /projects, case studies)

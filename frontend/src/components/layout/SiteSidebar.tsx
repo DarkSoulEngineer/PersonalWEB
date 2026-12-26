@@ -77,7 +77,6 @@ export default function SiteSidebar({
     <aside id="site-sidebar" className="sidebar" aria-label="Site navigation">
       <div className="sidebar__top">
         <Link href="/" className="brand" onNavigate={(event) => handleNavigate(event, "/")}>
-          <span className="brand__mark" aria-hidden>M</span>
           <span className="brand__name side-label">{brandName}</span>
         </Link>
         <button
