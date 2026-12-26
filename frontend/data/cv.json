@@ -1,5 +1,5 @@
 {
-  "photo": "/profile.jpg",
+  "photo": "/images/me.webp",
   "title": "Penetration Tester · Telecom R&D · RF & Embedded Systems",
   "summary": "Penetration tester working across offensive security, telecom R&D and RF/embedded systems. Delivers penetration tests and security assessments for internal and external clients at Arvato Systems Romania, from scoping through reporting and remediation advice, and builds Python and JavaScript tooling for the OpenScape 4000 platform at Mitel Networks Romania. Conducted a vulnerability assessment for the Regional Brasov Hospital through the Google.org Cybersecurity Seminars programme, develops open-source RF and embedded projects, mentored high-school students at InfoTRON and is active in the Brasov cybersecurity community. Completing a Telecommunications degree at Transilvania University of Brasov.",
   "summaryShort": "Penetration tester across offensive security, telecom R&D and RF/embedded systems. Penetration testing for internal and external clients at Arvato Systems Romania, OpenScape 4000 tooling at Mitel Networks Romania.",
@@ -10,17 +10,25 @@
     {
       "label": "Healthcare security",
       "text": "Vulnerability assessment for the Regional Brasov Hospital, Google.org Cybersecurity Seminars (Oct 2025).",
-      "sources": ["achievements:12"]
+      "sources": [
+        "achievements:12"
+      ]
     },
     {
       "label": "RF and embedded",
       "text": "Hands-on RF training at the 7th IEEE Summer School on Antennas, Propagation and RFID; published an open-source CC1101 sub-GHz driver and a 2.4 GHz antenna design on GitHub.",
-      "sources": ["achievements:6", "projects:1", "projects:5"]
+      "sources": [
+        "achievements:6",
+        "projects:1",
+        "projects:5"
+      ]
     },
     {
       "label": "Mentoring",
       "text": "Mentored two high-school groups through six weeks of ESP32 mechatronics workshops at InfoTRON 2026.",
-      "sources": ["community:infotron"]
+      "sources": [
+        "community:infotron"
+      ]
     }
   ],
   "experience": [
@@ -99,7 +107,15 @@
       ]
     }
   ],
-  "projectIds": [1, 2, 5, 8, 11, 4, 3],
+  "projectIds": [
+    1,
+    2,
+    5,
+    8,
+    11,
+    4,
+    3
+  ],
   "skillGroups": [
     {
       "group": "Application security",

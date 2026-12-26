@@ -12,16 +12,18 @@ function resolveSiteUrl(): string {
 export const SITE_URL = resolveSiteUrl();
 
 export const SITE_NAME = "Cătălin Milchiș";
-export const SITE_TITLE = `Penetration Tester & Security Engineer | ${SITE_NAME}`;
-export const HOME_HEADING = "Penetration Tester & Security Engineer";
+export const SITE_TITLE = `Security Researcher & Penetration Tester | ${SITE_NAME}`;
+export const HOME_HEADING = "Security Researcher & Penetration Tester";
+export const HOME_SUBHEADLINE =
+  "Web/API, OT/ICS, and RF/hardware security. Backed by telecom R&D and low-level engineering in Linux, Python, and embedded systems.";
 export const SITE_DESCRIPTION =
-  "Cătălin Milchiș is a penetration tester and security engineer in Brașov, Romania, with experience in application security, telecom R&D and embedded systems research.";
+  "Cătălin Milchiș is a security researcher and penetration tester in Brașov, Romania, focused on Web/API, OT/ICS, and RF/hardware security, with a telecom R&D and low-level engineering background.";
 
 export const OG_IMAGE = {
   url: "/og.jpg",
   width: 1200,
   height: 630,
-  alt: `${SITE_NAME}, penetration tester in Brașov, Romania`,
+  alt: `${SITE_NAME}, security researcher and penetration tester in Brașov, Romania`,
 };
 
 export const PERSON_ID = `${SITE_URL}/#person`;

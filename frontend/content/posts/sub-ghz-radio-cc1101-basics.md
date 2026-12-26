@@ -3,6 +3,7 @@ title: Sub-GHz radio for beginners: what a CC1101 module does
 description: How CC1101 sub-GHz radio modules work: SPI control, modulation, matching settings, packet and raw modes, CRC limits and safe bench testing.
 author: Milchiș Cătălin-Marian
 date: 2026-11-14
+category: RF / Hardware
 tags: Beginner, Radio, CC1101, Embedded
 cover: /images/articles/cc1101-433mhz-module.webp
 coverAlt: A 433 MHz radio receiver module held to oscilloscope probes, with its pulse train on the scope screen

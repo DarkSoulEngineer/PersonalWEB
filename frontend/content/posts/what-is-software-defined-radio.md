@@ -3,6 +3,7 @@ title: What is Software-Defined Radio? A Beginner's Guide
 description: A simple introduction to SDR for beginners - how it works, what you need, and how to get started
 author: Milchiș Cătălin-Marian
 date: 2026-11-15
+category: RF / Hardware
 tags: Beginner, SDR, Radio, Fundamentals
 cover: /images/articles/rtl-sdr-kit.webp
 coverAlt: RTL-SDR Blog V3 USB receiver with its dipole antenna kit, tripod, cables and user manual

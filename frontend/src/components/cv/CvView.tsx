@@ -1,3 +1,4 @@
+import Link from "next/link";
 import CvToolbar from "@/components/cv/CvToolbar";
 import PrintButton from "@/components/cv/PrintButton";
 import { ExternalIcon, GitHubIcon, LinkedInIcon, MailIcon, PinIcon } from "@/components/ui/icons";
@@ -5,6 +6,7 @@ import MediaPanel from "@/components/ui/MediaPanel";
 import { formatMonth, formatPeriod } from "@/lib/cv-format";
 import { parseSource } from "@/lib/cv-schema";
 import { languageColor } from "@/lib/projects";
+import { projectDetailPath } from "@/lib/project-routes";
 import type { Cv, CvEntry } from "@/lib/types";
 
 function displayUrl(url: string): string {
@@ -119,6 +121,13 @@ export default function CvView({ cv }: { cv: Cv }) {
                 </li>
               ))}
             </ul>
+            <p className="cv-proof">
+              Related: <Link href="/projects/cc1101-driver" className="text-link">CC1101 writeup</Link>
+              {" · "}
+              <Link href="/projects/modbus" className="text-link">Modbus writeup</Link>
+              {" · "}
+              <Link href="/articles" className="text-link">technical articles</Link>
+            </p>
           </section>
 
           <section id="experience" className="cv-section" aria-labelledby="cv-experience">
@@ -153,26 +162,42 @@ export default function CvView({ cv }: { cv: Cv }) {
               Selected projects
             </h2>
             <ul className="cv-entries">
-              {cv.featuredProjects.map((project) => (
-                <li key={project.id} className="cv-entry cv-project">
-                  <span className="cv-project__head">
-                    <a href={project.url} target="_blank" rel="noopener noreferrer" className="cv-project__name">
-                      {project.name}
-                      <ExternalIcon className="inline-link-icon" />
-                    </a>
-                    <span className="cv-project__lang">
-                      <span
-                        className="lang-dot"
-                        style={{ backgroundColor: languageColor(project.language) }}
-                        aria-hidden
-                      />
-                      {project.language}
+              {cv.featuredProjects.map((project) => {
+                const detail = projectDetailPath(project.id);
+                return (
+                  <li key={project.id} className="cv-entry cv-project">
+                    <span className="cv-project__head">
+                      <a href={project.url} target="_blank" rel="noopener noreferrer" className="cv-project__name">
+                        {project.name}
+                        <ExternalIcon className="inline-link-icon" />
+                      </a>
+                      <span className="cv-project__lang">
+                        <span
+                          className="lang-dot"
+                          style={{ backgroundColor: languageColor(project.language) }}
+                          aria-hidden
+                        />
+                        {project.language}
+                      </span>
                     </span>
-                  </span>
-                  <span className="cv-project__desc">{project.description}</span>
-                </li>
-              ))}
+                    <span className="cv-project__desc">
+                      {project.description}
+                      {detail ? (
+                        <>
+                          {" "}
+                          <Link href={detail} className="text-link">Writeup</Link>
+                        </>
+                      ) : null}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
+            <p className="cv-proof">
+              Proof of work: <Link href="/projects" className="text-link">all projects</Link>
+              {" · "}
+              <Link href="/articles" className="text-link">technical articles</Link>
+            </p>
           </section>
 
           <section id="education" className="cv-section" aria-labelledby="cv-education">

@@ -8,7 +8,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import { ArrowRightIcon, ArticleIcon, ExternalIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/ui/icons";
 import { formatDateOnly } from "@/lib/format";
 import { projectDetailPath } from "@/lib/project-routes";
-import { HOME_HEADING, SITE_NAME } from "@/lib/site";
+import { HOME_HEADING, HOME_SUBHEADLINE, SITE_NAME } from "@/lib/site";
 import type { Cv, PostListItem, Project } from "@/lib/types";
 
 const AREAS: {
@@ -107,12 +107,20 @@ export default function HomeView({
         </div>
         <div className="hero__inner wrap">
           <div className="hero__copy">
+            <p className="mono-label hero__eyebrow">Brașov, Romania</p>
             <h1 id="hero-title" className="hero__title">
-              <span className="hero__line">
-                {headingStart} <span className="hero__amp">&amp;</span>
-              </span>{" "}
-              <span className="hero__line">{headingRest.join(" & ")}</span>
+              {headingRest.length > 0 ? (
+                <>
+                  <span className="hero__line">
+                    {headingStart} <span className="hero__amp">&amp;</span>
+                  </span>{" "}
+                  <span className="hero__line">{headingRest.join(" & ")}</span>
+                </>
+              ) : (
+                <span className="hero__line">{HOME_HEADING}</span>
+              )}
             </h1>
+            <p className="hero__sub">{HOME_SUBHEADLINE}</p>
             <div className="btn-row">
               <Link href="/projects" className="btn btn-primary btn-lg">
                 View projects
@@ -136,18 +144,6 @@ export default function HomeView({
             ))}
           </p>
         </div>
-      </section>
-
-      <section className="marquee" aria-label="Skills">
-        <ul className="marquee__track">
-          {profile.skills.map((skill) => (
-            <li key={skill} className="marquee__item">{skill}</li>
-          ))}
-          {/* Second copy makes the -50% loop seamless; screen readers get the list once. */}
-          {profile.skills.map((skill) => (
-            <li key={`${skill}-copy`} className="marquee__item" aria-hidden>{skill}</li>
-          ))}
-        </ul>
       </section>
 
       <div className="wrap home-sections">
@@ -204,9 +200,17 @@ export default function HomeView({
                       {detail ? <ArrowRightIcon width={14} height={14} /> : <ExternalIcon width={14} height={14} />}
                     </h3>
                     <p className="work-card__text">{project.description}</p>
-                    {project.github_updated_at ? (
-                      <p className="mono-meta">Updated {formatDateOnly(project.github_updated_at)}</p>
-                    ) : null}
+                    <p className="card-foot">
+                      {project.github_updated_at ? (
+                        <span className="mono-meta">Updated {formatDateOnly(project.github_updated_at)}</span>
+                      ) : null}
+                      <span className="card-links">
+                        {detail ? <Link href={detail} className="card-source">Architecture / writeup</Link> : null}
+                        <a href={project.url} target="_blank" rel="noopener noreferrer" className="card-source">
+                          GitHub
+                        </a>
+                      </span>
+                    </p>
                   </article>
                 </li>
               );

@@ -3,6 +3,7 @@ title: CTFs for beginners, and how to use AI without fooling yourself
 description: How capture-the-flag competitions work, how to start and improve, and where AI assistants help or mislead in CTFs and authorized penetration tests.
 author: Milchiș Cătălin-Marian
 date: 2026-12-24
+category: Web / API
 tags: Beginner, CTF, AI, Pentesting
 cover: /images/articles/defcon-ctf-team.webp
 coverAlt: A team of players at laptops on red-covered tables during the capture-the-flag contest at DEF CON 17

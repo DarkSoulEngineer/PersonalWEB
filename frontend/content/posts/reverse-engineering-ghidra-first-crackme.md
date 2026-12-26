@@ -3,6 +3,7 @@ title: Reverse engineering for beginners: your first crackme in Ghidra
 description: What reverse engineering is, where the legal lines sit in the EU, and a first static analysis workflow in Ghidra: strings, cross-references, the decompiler and packed binaries.
 author: Milchiș Cătălin-Marian
 date: 2026-12-24
+category: Reverse Engineering
 tags: Beginner, Reverse Engineering, Ghidra, CTF
 cover: /images/articles/ghidra-crackme-decompiler.webp
 coverAlt: Ghidra analysing a small ELF crackme, with the ELF header in the listing on the left and the decompiled flag-checking function on the right

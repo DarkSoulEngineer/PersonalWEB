@@ -9,6 +9,7 @@ interface Frontmatter {
   author?: string;
   date?: string;
   updated?: string;
+  category?: string;
   tags?: string;
   cover?: string;
   coverAlt?: string;
@@ -101,6 +102,7 @@ interface RawPost {
   author: string;
   date: string;
   updated: string | null;
+  category: string | null;
   tags: string[];
   cover: PostCover | null;
   body: string;
@@ -138,6 +140,7 @@ function readPosts(): RawPost[] {
       author: data.author ?? "",
       date: data.date ?? "",
       updated,
+      category: data.category?.trim() || null,
       tags: parseTags(data.tags),
       cover: parseCover(data, slug),
       body,
@@ -164,6 +167,7 @@ export function getPostList(): PostListItem[] {
       id: post.slug,
       title: post.title,
       author: post.author,
+      category: post.category,
       tags: post.tags,
       created_at: post.date || null,
       updated_at: post.updated,
@@ -182,6 +186,7 @@ export function getPost(slug: string): PostDetail | null {
     content: post.body,
     description: post.description || makeExcerpt(post.body, 160),
     author: post.author,
+    category: post.category,
     tags: post.tags,
     created_at: post.date || null,
     updated_at: post.updated,

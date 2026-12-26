@@ -33,11 +33,22 @@ export default function ProjectCard({ project, headingLevel = 2 }: { project: Pr
         {project.github_updated_at ? (
           <span>Updated <time dateTime={project.github_updated_at}>{formatDateOnly(project.github_updated_at)}</time></span>
         ) : null}
-        {detailPath ? (
-          <a href={project.url} target="_blank" rel="noopener noreferrer" className="card-source" aria-label={`${project.name} source on GitHub`}>
-            Source on GitHub
+        <span className="card-links">
+          {detailPath ? (
+            <Link href={detailPath} className="card-source">
+              Architecture / writeup
+            </Link>
+          ) : null}
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="card-source"
+            aria-label={`${project.name} source on GitHub`}
+          >
+            {detailPath ? "GitHub" : "Source on GitHub"}
           </a>
-        ) : null}
+        </span>
       </p>
     </article>
   );

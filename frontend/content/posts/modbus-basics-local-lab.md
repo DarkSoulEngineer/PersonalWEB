@@ -3,6 +3,7 @@ title: Modbus for beginners: read your first registers in a local lab
 description: Learn Modbus registers, coils, function codes, addressing and byte order, then use a Python client and local TCP simulator to read and write test values.
 author: Milchiș Cătălin-Marian
 date: 2026-11-13
+category: ICS / OT
 tags: Beginner, Modbus, Industrial, Lab
 cover: /images/articles/modbus-plc-lab.webp
 coverAlt: Siemens S7-300 PLC on a training panel, wired to I/O modules and a row of indicator buttons

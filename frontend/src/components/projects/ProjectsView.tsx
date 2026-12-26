@@ -14,9 +14,12 @@ export default function ProjectsView({
 }) {
   const [activeLanguage, setActiveLanguage] = useState("");
 
-  const visible = activeLanguage
-    ? projects.filter((p) => p.language === activeLanguage)
-    : projects;
+  const matchesLanguage = (project: Project) =>
+    !activeLanguage || project.language === activeLanguage;
+
+  const flagships = projects.filter((project) => project.featured && matchesLanguage(project));
+  const archive = projects.filter((project) => !project.featured && matchesLanguage(project));
+  const visibleCount = flagships.length + archive.length;
 
   return (
     <>
@@ -44,16 +47,40 @@ export default function ProjectsView({
       </div>
 
       <p className="results-count" role="status">
-        {visible.length} {visible.length === 1 ? "project" : "projects"}
+        {visibleCount} {visibleCount === 1 ? "project" : "projects"}
         {activeLanguage ? ` in ${activeLanguage}` : ""}
       </p>
-      <ul className="card-grid">
-        {visible.map((project) => (
-          <li key={project.id}>
-            <ProjectCard project={project} />
-          </li>
-        ))}
-      </ul>
+
+      {flagships.length > 0 ? (
+        <ul className="card-grid">
+          {flagships.map((project) => (
+            <li key={project.id}>
+              <ProjectCard project={project} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="muted">No flagship projects match this filter.</p>
+      )}
+
+      {archive.length > 0 ? (
+        <details className="project-archive">
+          <summary className="project-archive__summary">
+            <span className="project-archive__title">Experiments / Archive</span>
+            <span className="project-archive__count">{archive.length}</span>
+          </summary>
+          <p className="project-archive__note">
+            Smaller utilities, learning builds, and experiments kept for reference.
+          </p>
+          <ul className="card-grid">
+            {archive.map((project) => (
+              <li key={project.id}>
+                <ProjectCard project={project} />
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
     </>
   );
 }

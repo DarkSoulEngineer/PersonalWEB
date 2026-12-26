@@ -6,35 +6,40 @@ import { ArrowLeftIcon, ArrowRightIcon } from "@/components/ui/icons";
 import type { PostListItem, Tag } from "@/lib/types";
 
 const PAGE_SIZE = 6;
+const CATEGORY_ORDER = ["RF / Hardware", "Web / API", "Reverse Engineering", "ICS / OT"];
 
-export default function ArticlesView({ posts, tags }: { posts: PostListItem[]; tags: Tag[] }) {
-  const [activeTag, setActiveTag] = useState("");
+export default function ArticlesView({ posts }: { posts: PostListItem[]; tags: Tag[] }) {
+  const [activeCategory, setActiveCategory] = useState("");
   const [page, setPage] = useState(1);
 
+  const categories = CATEGORY_ORDER.filter((category) => posts.some((post) => post.category === category));
+
   useEffect(() => {
+    const available = CATEGORY_ORDER.filter((category) => posts.some((post) => post.category === category));
     const applyFromUrl = () => {
       const params = new URLSearchParams(window.location.search);
       setPage(1);
-      const tag = params.get("tag") ?? "";
-      setActiveTag(tags.some((item) => item.name === tag) ? tag : "");
+      const category = params.get("category") ?? "";
+      setActiveCategory(available.includes(category) ? category : "");
     };
     applyFromUrl();
     window.addEventListener("popstate", applyFromUrl);
     return () => window.removeEventListener("popstate", applyFromUrl);
-  }, [tags]);
+  }, [posts]);
 
-  const filtered = posts.filter((post) => !activeTag || post.tags.includes(activeTag));
+  const filtered = posts.filter((post) => !activeCategory || post.category === activeCategory);
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const visiblePosts = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
-  function selectTag(name: string) {
-    const next = name === activeTag ? "" : name;
+  function selectCategory(name: string) {
+    const next = name === activeCategory ? "" : name;
     setPage(1);
-    setActiveTag(next);
+    setActiveCategory(next);
     const url = new URL(window.location.href);
-    if (next) url.searchParams.set("tag", next);
-    else url.searchParams.delete("tag");
+    if (next) url.searchParams.set("category", next);
+    else url.searchParams.delete("category");
+    url.searchParams.delete("tag");
     window.history.pushState(window.history.state, "", `${url.pathname}${url.search}`);
   }
 
@@ -49,20 +54,20 @@ export default function ArticlesView({ posts, tags }: { posts: PostListItem[]; t
 
   return (
     <>
-      {tags.length > 0 && (
-        <div className="chip-row" role="group" aria-label="Filter by tag">
-          <button type="button" onClick={() => selectTag("")} className="chip" aria-pressed={activeTag === ""}>
+      {categories.length > 0 && (
+        <div className="chip-row" role="group" aria-label="Filter by category">
+          <button type="button" onClick={() => selectCategory("")} className="chip" aria-pressed={activeCategory === ""}>
             All <span className="chip-count">{posts.length}</span>
           </button>
-          {tags.map((t) => (
+          {categories.map((category) => (
             <button
-              key={t.id}
+              key={category}
               type="button"
-              onClick={() => selectTag(t.name)}
+              onClick={() => selectCategory(category)}
               className="chip"
-              aria-pressed={activeTag === t.name}
+              aria-pressed={activeCategory === category}
             >
-              {t.name} <span className="chip-count">{t.posts_count}</span>
+              {category} <span className="chip-count">{posts.filter((post) => post.category === category).length}</span>
             </button>
           ))}
         </div>
@@ -70,37 +75,17 @@ export default function ArticlesView({ posts, tags }: { posts: PostListItem[]; t
 
       <p className="results-count" role="status">
         {filtered.length} {filtered.length === 1 ? "article" : "articles"}
-        {activeTag ? ` tagged ${activeTag}` : ""}
+        {activeCategory ? ` in ${activeCategory}` : ""}
       </p>
       {visiblePosts.length === 0 ? (
         <div className="empty-state">
-          <p>No articles match the selected tag.</p>
+          <p>No articles match the selected category.</p>
         </div>
       ) : (
-        <ul className="post-grid" key={`${activeTag}:${currentPage}`}>
+        <ul className="post-grid" key={`${activeCategory}:${currentPage}`}>
           {visiblePosts.map((post) => (
             <li key={post.id}>
-              <PostCard
-                post={post}
-                headingLevel={2}
-                tags={
-                  post.tags.length > 0 ? (
-                    <div className="chip-row chip-row--tight">
-                      {post.tags.map((name) => (
-                        <button
-                          key={name}
-                          type="button"
-                          onClick={() => selectTag(name)}
-                          className="chip chip-sm"
-                          aria-pressed={activeTag === name}
-                        >
-                          {name}
-                        </button>
-                      ))}
-                    </div>
-                  ) : null
-                }
-              />
+              <PostCard post={post} headingLevel={2} />
             </li>
           ))}
         </ul>

@@ -2,6 +2,7 @@ export interface PostListItem {
   id: string;
   title: string;
   author: string;
+  category: string | null;
   tags: string[];
   created_at: string | null;
   updated_at: string | null;

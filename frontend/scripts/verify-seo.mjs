@@ -165,10 +165,10 @@ const articles = await readFile(resolve(out, "articles.html"), "utf8");
 for (const slug of ["what-is-software-defined-radio", "sub-ghz-radio-cc1101-basics", "modbus-basics-local-lab"]) {
   assert.ok(articles.includes(`href="/posts/${slug}"`), `Articles page must link to ${slug}`);
 }
-assert.ok(home.includes(`<title>Penetration Tester &amp; Security Engineer | ${publicName}</title>`), "Homepage must identify the role and author");
+assert.ok(home.includes(`<title>Security Researcher &amp; Penetration Tester | ${publicName}</title>`), "Homepage must identify the role and author");
 const h1 = home.match(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/i);
 assert.ok(h1 && !h1[1].includes("sr-only"), "Homepage H1 must be visible");
-assert.match(h1[2], /Penetration Tester.*Security Engineer/);
+assert.match(h1[2], /Security Researcher.*Penetration Tester/);
 assert.ok(home.includes("Brașov"), "Homepage must retain location context");
 assert.ok(home.includes("Milchis Catalin-Marian"), "Homepage must show the owner's name");
 for (const name of ["CC1101_DRIVER", "modbus", "XDR_C2"]) {

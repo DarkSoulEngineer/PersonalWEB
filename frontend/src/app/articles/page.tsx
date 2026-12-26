@@ -9,7 +9,7 @@ import { breadcrumbSchema, collectionPageSchema } from "@/lib/structured-data";
 
 const TITLE = "Articles";
 const DESCRIPTION =
-  "Introductory explainers and technical notes by Cătălin Milchiș on software-defined radio, CC1101 modules, Modbus, reverse engineering, CTFs and AI-assisted security testing.";
+  "Technical notes and case studies by Cătălin Milchiș on RF/hardware security, Web/API testing, reverse engineering, and ICS/OT protocols.";
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -61,6 +61,28 @@ export default function ArticlesPage() {
             </li>
           </ol>
         </section>
+
+        <section className="case-template" aria-labelledby="case-template-title">
+          <h2 className="mono-label" id="case-template-title">case study template</h2>
+          <p className="case-template__intro">
+            Deep-dive writeups follow a sanitized structure. Replace the placeholders when publishing a new case study.
+          </p>
+          <div className="case-template__grid">
+            <div className="case-template__item">
+              <p className="case-template__label">Problem</p>
+              <p className="case-template__text">[System/context, scope, and the security question. No client names or sensitive identifiers.]</p>
+            </div>
+            <div className="case-template__item">
+              <p className="case-template__label">Method</p>
+              <p className="case-template__text">[Authorized approach, tools, and validation steps. Include constraints and what was intentionally out of scope.]</p>
+            </div>
+            <div className="case-template__item">
+              <p className="case-template__label">Impact</p>
+              <p className="case-template__text">[Risk, remediation, and verification result. Use sanitized evidence and measurable outcomes where possible.]</p>
+            </div>
+          </div>
+        </section>
+
         <ArticlesView posts={getPostList()} tags={getTags()} />
       </div>
     </>
