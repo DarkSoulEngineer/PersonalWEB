@@ -1,0 +1,244 @@
+{
+  "photo": "/profile.jpg",
+  "title": "Penetration Tester · Telecom R&D · RF & Embedded Systems",
+  "summary": "Penetration tester working across offensive security, telecom R&D and RF/embedded systems. Delivers penetration tests and security assessments for internal and external clients at Arvato Systems Romania, from scoping through reporting and remediation advice, and builds Python and JavaScript tooling for the OpenScape 4000 platform at Mitel Networks Romania. Conducted a vulnerability assessment for the Regional Brasov Hospital through the Google.org Cybersecurity Seminars programme, develops open-source RF and embedded projects, mentored high-school students at InfoTRON and is active in the Brasov cybersecurity community. Completing a Telecommunications degree at Transilvania University of Brasov.",
+  "summaryShort": "Penetration tester across offensive security, telecom R&D and RF/embedded systems. Penetration testing for internal and external clients at Arvato Systems Romania, OpenScape 4000 tooling at Mitel Networks Romania.",
+  "contact": {
+    "email": "milchiscatalin@gmail.com"
+  },
+  "highlights": [
+    {
+      "label": "Healthcare security",
+      "text": "Vulnerability assessment for the Regional Brasov Hospital, Google.org Cybersecurity Seminars (Oct 2025).",
+      "sources": ["achievements:12"]
+    },
+    {
+      "label": "RF and embedded",
+      "text": "Hands-on RF training at the 7th IEEE Summer School on Antennas, Propagation and RFID; published an open-source CC1101 sub-GHz driver and a 2.4 GHz antenna design on GitHub.",
+      "sources": ["achievements:6", "projects:1", "projects:5"]
+    },
+    {
+      "label": "Mentoring",
+      "text": "Mentored two high-school groups through six weeks of ESP32 mechatronics workshops at InfoTRON 2026.",
+      "sources": ["community:infotron"]
+    }
+  ],
+  "experience": [
+    {
+      "id": "arvato",
+      "organization": "Arvato Systems Romania",
+      "role": "Junior Penetration Tester",
+      "current": true,
+      "points": [
+        "Perform penetration tests for internal and external clients, from scoping to reporting and remediation.",
+        "Conduct vulnerability research and validate findings before reporting them with risk context.",
+        "Research AI frameworks for penetration testing workflows and extend offensive-security tooling."
+      ]
+    },
+    {
+      "id": "mitel",
+      "organization": "Mitel Networks Romania",
+      "role": "Junior Software Engineer, Telecom R&D",
+      "current": true,
+      "points": [
+        "Develop Python and JavaScript tooling for OpenScape 4000 in the Assistant Manager team.",
+        "Work with Hyper-V virtualisation, Linux systems and C components across telecom system configurations."
+      ]
+    },
+    {
+      "id": "mitel-intern",
+      "organization": "Mitel Networks Romania",
+      "role": "Student Intern",
+      "start": "2025-05",
+      "end": "2025-06",
+      "current": false,
+      "points": [
+        "Configured OpenScape 4000 systems and worked with virtualisation and C components.",
+        "Gained first hands-on experience with carrier-grade telephony platforms and their testing practices."
+      ]
+    },
+    {
+      "id": "schaeffler",
+      "organization": "Schaeffler Romania SRL",
+      "role": "CNC Machine Operator",
+      "start": "2019-08",
+      "end": "2022-05",
+      "current": false,
+      "points": [
+        "Operated CNC machine tools at the Cristian site, working to engineering drawings and quality requirements."
+      ]
+    }
+  ],
+  "community": [
+    {
+      "id": "infotron",
+      "organization": "InfoTRON 2026",
+      "role": "Mentor",
+      "current": false,
+      "points": [
+        "Mentored two high-school groups in Brasov through six weeks of ESP32 mechatronics workshops."
+      ]
+    },
+    {
+      "id": "brasov-cyber",
+      "organization": "Brasov Cybersecurity Community",
+      "role": "Member",
+      "current": true,
+      "points": [
+        "Participate in meetups and workshops of the local cybersecurity community."
+      ]
+    },
+    {
+      "id": "defcamp",
+      "organization": "DefCamp",
+      "role": "Volunteer",
+      "current": false,
+      "points": [
+        "Supported the Track 3 stage at DefCamp.",
+        "Attended talks and workshops at CyberSea Festival and DevTalks."
+      ]
+    }
+  ],
+  "projectIds": [1, 2, 5, 8, 11, 4, 3],
+  "skillGroups": [
+    {
+      "group": "Application security",
+      "items": [
+        "Penetration testing",
+        "Vulnerability assessment",
+        "Recon and content discovery",
+        "Reverse engineering",
+        "CTF"
+      ]
+    },
+    {
+      "group": "Security tools",
+      "items": [
+        "Burp Suite Pro",
+        "Nuclei",
+        "Nessus",
+        "Metasploit",
+        "sqlmap",
+        "Nmap",
+        "ffuf",
+        "Gobuster",
+        "feroxbuster",
+        "Hydra",
+        "Hashcat",
+        "Bruno",
+        "Wireshark",
+        "Ghidra"
+      ]
+    },
+    {
+      "group": "RF & embedded systems",
+      "items": [
+        "ESP32",
+        "CC1101 sub-GHz",
+        "Antenna design",
+        "CST Studio"
+      ]
+    },
+    {
+      "group": "Programming languages",
+      "items": [
+        "Python",
+        "C / C++",
+        "Embedded C",
+        "Assembly",
+        "JavaScript",
+        "PowerShell",
+        "Bash"
+      ]
+    },
+    {
+      "group": "Telecom & networking",
+      "items": [
+        "OpenScape 4000",
+        "TCP/IP networking",
+        "Modbus"
+      ]
+    },
+    {
+      "group": "Systems & infrastructure",
+      "items": [
+        "Kali Linux",
+        "Linux",
+        "Windows",
+        "VMware",
+        "Hyper-V",
+        "Docker",
+        "Git"
+      ]
+    },
+    {
+      "group": "Languages",
+      "items": [
+        "Romanian (native)",
+        "English (B2)"
+      ]
+    }
+  ],
+  "interests": [
+    "Wireless and RF security",
+    "software-defined radio",
+    "hardware hacking",
+    "antenna design"
+  ],
+  "achievements": [
+    {
+      "id": 12,
+      "title": "Google.org Cybersecurity Seminars: vulnerability assessment for Regional Brasov Hospital",
+      "description": "Selected for the Google.org Cybersecurity Seminars programme, run in collaboration with Virtual Routes at Transilvania University of Brasov, in which trained students deliver security services to local organisations. Conducted a vulnerability assessment for the Regional Brasov Hospital.",
+      "date": "2025-10-07",
+      "category": "Programme",
+      "url": "https://virtual-routes.org/university/transilvania-university-of-brasov-university-of-west-timisoara-ro/",
+      "featured": true
+    },
+    {
+      "id": 7,
+      "title": "Summer AFT Cyber Security School 2025",
+      "description": "Intensive cyber security school organised by the Nicolae Balcescu Land Forces Academy together with CyberCor, Codwer SRL, Visma SRL and DMI Automotives.",
+      "date": "2025-08-15",
+      "category": "Training",
+      "url": null,
+      "featured": false
+    },
+    {
+      "id": 6,
+      "title": "7th IEEE Summer School on Antennas, Propagation and RFID Applications",
+      "description": "Hands-on RF training with Vector Network Analyzers (Rohde & Schwarz), antenna radiation mapping (Anritsu) and electromagnetic simulation in CST Studio, held at the Nicolae Balcescu Land Forces Academy in Sibiu.",
+      "date": "2025-07-28",
+      "category": "Training",
+      "url": "https://antennapropagation.wordpress.com/draft-program-of-the-school/",
+      "featured": true
+    },
+    {
+      "id": 8,
+      "title": "Cybersecurity and Artificial Intelligence Training Programme (PNRR)",
+      "description": "National programme run under Romania's Recovery and Resilience Plan: security fundamentals, penetration testing and red-teaming methodologies, identity and access management, application security, and AI/ML foundations including large language models.",
+      "date": "2025-03-10",
+      "category": "Training",
+      "url": null,
+      "featured": false
+    },
+    {
+      "id": 10,
+      "title": "CTFESCU 2025 (CTF Eminescu, 4th edition)",
+      "description": "Capture-the-flag competition covering cryptography, web application exploitation, reverse engineering, OSINT, steganography and artificial intelligence.",
+      "date": "2025-01-21",
+      "category": "Competition",
+      "url": "https://ctfescu.unitbv.ro/",
+      "featured": false
+    },
+    {
+      "id": 11,
+      "title": "BVCYH, Brasov Cyber Hub Conference (3rd edition)",
+      "description": "Reverse engineering and malware analysis sessions: Ghidra and UPX unpacking, ransomware propagation, encryption and detection evasion, plus the NIS2 directive. Hosted by the Faculty of IESC, Transilvania University of Brasov.",
+      "date": "2024-10-02",
+      "category": "Conference",
+      "url": "https://bvcyh.ro/",
+      "featured": false
+    }
+  ]
+}

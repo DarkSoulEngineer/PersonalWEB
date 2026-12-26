@@ -1,0 +1,43 @@
+{
+  "name": "Milchis Catalin-Marian",
+  "aliases": [
+    "DarkSoulEngineer"
+  ],
+  "photo": "/profile.jpg",
+  "avatar": "/logo.png",
+  "jobTitle": "Penetration Tester",
+  "headline": "Working across cybersecurity and telecom",
+  "location": "Brasov, Romania",
+  "bio": "I'm a Penetration Tester and fourth-year Telecommunications student at Transilvania University of Brașov. I run penetration tests for internal and external clients at Arvato Systems Romania and telecom R&D at Mitel Networks Romania, combining offensive security with hands-on systems engineering.",
+  "worksFor": [
+    "Arvato Systems Romania",
+    "Mitel Networks Romania"
+  ],
+  "memberOf": [
+    "Brasov Cybersecurity Community"
+  ],
+  "education": {
+    "school": "Transilvania University of Brasov",
+    "faculty": "Faculty of Electrical Engineering and Computer Science",
+    "domain": "Telecommunications, 4th year",
+    "extracurriculars": [
+      "SAS Entrepreneurial Student School (UNITBV)"
+    ]
+  },
+  "skills": [
+    "Penetration Testing",
+    "Vulnerability Assessment",
+    "Telecom Systems",
+    "Reverse Engineering",
+    "AI-Assisted Penetration Testing",
+    "CTF"
+  ],
+  "github": {
+    "login": "DarkSoulEngineer",
+    "url": "https://github.com/DarkSoulEngineer"
+  },
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/milchis-catalin-marian",
+    "github": "https://github.com/DarkSoulEngineer"
+  }
+}

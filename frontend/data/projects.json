@@ -1,0 +1,132 @@
+[
+  {
+    "id": 1,
+    "name": "CC1101_DRIVER",
+    "description": "ESP-IDF C driver for CC1101 sub-GHz radio modules: set frequency, modulation and packet options, then send, receive or capture the demodulator output.",
+    "language": "C",
+    "category": "RF & Embedded",
+    "url": "https://github.com/DarkSoulEngineer/CC1101_DRIVER",
+    "featured": true,
+    "github_updated_at": "2026-11-02"
+  },
+  {
+    "id": 8,
+    "name": "RTSP_TO_HTTP",
+    "description": "HiveHack @ CyberSea challenge pipeline: find an RTSP camera, convert the stream to HLS with FFmpeg and play it over HTTP in a smart TV browser.",
+    "language": "Python",
+    "category": "Networks",
+    "url": "https://github.com/DarkSoulEngineer/RTSP_TO_HTTP",
+    "featured": true,
+    "github_updated_at": "2025-08-13"
+  },
+  {
+    "id": 2,
+    "name": "modbus",
+    "description": "Python Modbus CLI for reading, watching and testing industrial devices over network and serial transports, with a built-in simulator.",
+    "language": "Python",
+    "category": "Security",
+    "url": "https://github.com/DarkSoulEngineer/modbus",
+    "featured": true,
+    "github_updated_at": "2026-10-09"
+  },
+  {
+    "id": 5,
+    "name": "CST-MATLAB-2.4Ghz-Antenna",
+    "description": "Microstrip ISM 2.4–2.5 GHz antenna designed in CST/MATLAB, for wireless microcontroller systems (IoT, embedded).",
+    "language": "MATLAB",
+    "category": "RF & Embedded",
+    "url": "https://github.com/DarkSoulEngineer/CST-MATLAB-2.4Ghz-Antenna",
+    "featured": true,
+    "github_updated_at": "2025-05-17"
+  },
+  {
+    "id": 4,
+    "name": "DOS-X_ASM",
+    "description": "16-bit graphical application in Assembly for DOS that draws directly to VRAM.",
+    "language": "Assembly",
+    "category": "Retro",
+    "url": "https://github.com/DarkSoulEngineer/DOS-X_ASM",
+    "featured": true,
+    "github_updated_at": "2026-01-09"
+  },
+  {
+    "id": 3,
+    "name": "infoTRON",
+    "description": "Teaching materials for introductory mechatronics workshops.",
+    "language": "C++",
+    "category": "Education",
+    "url": "https://github.com/DarkSoulEngineer/infoTRON",
+    "featured": true,
+    "github_updated_at": "2026-02-10"
+  },
+  {
+    "id": 6,
+    "name": "XDR_C2",
+    "description": "Research framework for Command & Control (C2) infrastructure, covering offensive exercises and XDR detection studies.",
+    "language": "Python",
+    "category": "Security",
+    "url": "https://github.com/DarkSoulEngineer/XDR_C2",
+    "featured": true,
+    "github_updated_at": "2025-06-25"
+  },
+  {
+    "id": 7,
+    "name": "windots",
+    "description": "Automated Windows setup: PowerShell scripts for quickly installing and personalizing a development environment.",
+    "language": "PowerShell",
+    "category": "Utilities",
+    "url": "https://github.com/DarkSoulEngineer/windots",
+    "featured": false,
+    "github_updated_at": "2026-09-17"
+  },
+  {
+    "id": 9,
+    "name": "PySelenium-Bandcamp",
+    "description": "Scraper that collects song titles and links from Bandcamp for a given list of artists.",
+    "language": "Python",
+    "category": "Automation",
+    "url": "https://github.com/DarkSoulEngineer/PySelenium-Bandcamp",
+    "featured": false,
+    "github_updated_at": "2025-06-11"
+  },
+  {
+    "id": 10,
+    "name": "LaTeX_MiroBoard",
+    "description": "Detects LaTeX formatting in Miro text boxes, using the Miro SDK.",
+    "language": "JavaScript",
+    "category": "Web",
+    "url": "https://github.com/DarkSoulEngineer/LaTeX_MiroBoard",
+    "featured": false,
+    "github_updated_at": "2025-02-20"
+  },
+  {
+    "id": 11,
+    "name": "Brainrot",
+    "description": "\"Brainrot OVERLOAD\": an educational graphical virus in Java, built to understand infection and display mechanisms.",
+    "language": "Java",
+    "category": "Security",
+    "url": "https://github.com/DarkSoulEngineer/Brainrot",
+    "featured": false,
+    "github_updated_at": "2025-02-19"
+  },
+  {
+    "id": 12,
+    "name": "Pyroute",
+    "description": "Routing algorithm that finds the optimal path between two MAC addresses in a hierarchical JSON structure and returns the shortest route.",
+    "language": "Python",
+    "category": "Networks",
+    "url": "https://github.com/DarkSoulEngineer/Pyroute",
+    "featured": false,
+    "github_updated_at": "2024-12-02"
+  },
+  {
+    "id": 13,
+    "name": "RGBConverter",
+    "description": "Conversion of images between the RGB and XYZ color spaces via matrix transformations.",
+    "language": "Python",
+    "category": "Utilities",
+    "url": "https://github.com/DarkSoulEngineer/RGBConverter",
+    "featured": false,
+    "github_updated_at": "2024-11-29"
+  }
+]

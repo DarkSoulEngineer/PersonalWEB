@@ -1,0 +1,187 @@
+export interface ProjectCaseStudy {
+  projectId: number;
+  slug: string;
+  title: string;
+  metaTitle: string;
+  description: string;
+  reviewedAt: string;
+  problem: string[];
+  problemTitle?: string;
+  uses?: string[];
+  architecture?: { title: string; description: string }[];
+  architectureCaption?: string;
+  walkthrough?: {
+    title: string;
+    description: string;
+    commands?: string[];
+  }[];
+  implementation?: string[];
+  securityTakeaways?: string[];
+  limitations?: string;
+  relatedPosts?: { title: string; slug: string }[];
+  sources: { label: string; url: string }[];
+  license?: string;
+}
+
+// Editorial summaries of the linked source snapshots, not claims of production
+// deployment, measured RF performance, or security certification.
+export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
+  {
+    projectId: 1,
+    slug: "cc1101-driver",
+    title: "CC1101_DRIVER: an ESP-IDF sub-GHz radio driver",
+    metaTitle: "CC1101_DRIVER: ESP-IDF Sub-GHz Radio Driver",
+    description: "A short guide to CC1101 sub-GHz transceivers: what the module is, what you can use it for, and where the ESP32-S3 driver fits in.",
+    reviewedAt: "2026-11-15",
+    problemTitle: "What it is",
+    problem: [
+      "The CC1101 is a low-cost sub-GHz transceiver from Texas Instruments. It handles the radio part of a link: modulation and demodulation, a packet engine, a small FIFO and an SPI control interface. It is not a microcontroller, so it does not run your application or decide what a payload means.",
+      "CC1101_DRIVER is an ESP-IDF C driver for that chip on an ESP32-S3. It configures the radio, sends and receives frames, and can switch between framed packets and a raw demodulator capture.",
+    ],
+    uses: [
+      "Read simple 315, 433 or 868 MHz remotes, buttons, door and window contacts, weather stations and utility sensors.",
+      "Build a private low-power sensor link where Wi-Fi or Bluetooth range and power draw do not fit.",
+      "Inspect an unfamiliar sub-GHz signal on a bench you control and look at its timing and encoding.",
+      "Check, as part of an authorized assessment, whether a device uses a fixed code, a rolling code or only a CRC.",
+    ],
+    architecture: [
+      { title: "CC1101 module", description: "A sub-GHz radio front end with a modem, packet engine and antenna connection." },
+      { title: "Microcontroller over SPI", description: "Your board sets frequency, modulation and packet options, then reads or writes bytes." },
+      { title: "Your application", description: "Turns those bytes into a sensor reading, a remote command, a log entry or a test result." },
+    ],
+    architectureCaption: "The module moves bytes. The microcontroller and your firmware decide what they mean.",
+    implementation: [
+      "An ESP-IDF C component targets the CC1101 on an ESP32-S3, with SPI configuration for frequency, modulation and packet options.",
+      "Framed packet transmission and reception are separate from raw demodulator capture. The raw path captures digital pulse timing, not I/Q samples.",
+    ],
+    securityTakeaways: [
+      "A valid CRC detects transmission errors. It does not prove who sent a frame or stop a replay; authentication belongs in the protocol.",
+      "Only transmit on hardware and frequencies you own or are authorized to test, within your region's power and duty-cycle limits.",
+    ],
+    limitations: "This is a research driver and console, not a certified radio product, and it is not an SDR or an arbitrary-protocol decoder. Performance and range are not claimed here; the README separates earlier hardware runs from later source changes.",
+    relatedPosts: [
+      { title: "Sub-GHz radio for beginners: what a CC1101 module does", slug: "sub-ghz-radio-cc1101-basics" },
+    ],
+    sources: [
+      { label: "CC1101 datasheet: bands, modulation and packet handling", url: "https://www.ti.com/lit/ds/symlink/cc1101.pdf" },
+      { label: "README and validation limits at reviewed commit", url: "https://github.com/DarkSoulEngineer/CC1101_DRIVER/blob/0656de50adbf87d35de05eed8db9b64a78473e82/README.md" },
+      { label: "Reusable CC1101 driver component", url: "https://github.com/DarkSoulEngineer/CC1101_DRIVER/tree/0656de50adbf87d35de05eed8db9b64a78473e82/components/cc1101" },
+    ],
+    license: "https://opensource.org/license/mit",
+  },
+  {
+    projectId: 2,
+    slug: "modbus",
+    title: "modbus: a Python CLI for industrial protocol testing",
+    metaTitle: "Modbus CLI for OT Security Testing",
+    description: "A Python Modbus CLI for authorized OT testing, with network and serial transports, register inspection, a lab simulator and security takeaways.",
+    reviewedAt: "2026-11-15",
+    problem: [
+      "Industrial devices expose values through registers and coils, but interpreting them requires the correct address notation, register type, byte order, word order and datatype. A successful connection alone does not prove that the value being read or written has been interpreted correctly.",
+      "The modbus project provides a command-line client for PLCs, VFDs, energy meters and RTUs. It combines protocol-aware operations, readable terminal output and machine-readable JSON so the same workflow can support an interactive lab session or a controlled automation script.",
+    ],
+    architecture: [
+      { title: "CLI or interactive shell", description: "Select a connection, operation, address range and datatype." },
+      { title: "Validation and conversion", description: "Resolve register notation, protocol limits, byte order and scale." },
+      { title: "pymodbus transport", description: "Use TCP, UDP, serial RTU/ASCII, or TLS according to the target." },
+      { title: "Simulator or authorized device", description: "Exchange protocol requests and responses within an approved scope." },
+    ],
+    architectureCaption: "Simplified request path. Responses are decoded into rich terminal output or JSON; diagnostics remain separate from machine-readable stdout.",
+    implementation: [
+      "Read, scan and watch operations support inspecting register ranges and observing changes. Write, fill and restore operations can modify writable device state and must be treated differently from read-only inspection.",
+      "Datatype conversion covers integers, floating-point values and strings, with configurable byte order, word order and scaling. Standard register notation is converted to the underlying protocol offsets.",
+      "The client enforces documented function-code limits before sending requests and provides deterministic exit codes for usage errors, connection failures, protocol exceptions and timeouts.",
+      "An embedded TCP/UDP simulator provides changing sensor values for local experimentation. The interactive shell supports named connections and session settings, while JSON output supports scripted workflows.",
+    ],
+    securityTakeaways: [
+      "Traditional Modbus deployments should not be assumed to provide authentication or confidentiality. Network segmentation and access control remain important even when a client can successfully exchange requests.",
+      "Write, fill and restore operations can affect physical processes. Use the simulator first, define authorization and change boundaries, and do not treat an industrial production network as a test environment.",
+      "When TLS is used, verify the server certificate and protect client keys. An optional certificate-verification bypass is a diagnostic exception, not a secure deployment default.",
+    ],
+    limitations: "A protocol client is not a complete OT security assessment. Device-specific register maps, safety constraints, operational approvals and the surrounding network architecture still determine what can be tested safely. No production-device assessment or certification is claimed by this case study.",
+    relatedPosts: [
+      { title: "Modbus for beginners: read your first registers in a local lab", slug: "modbus-basics-local-lab" },
+    ],
+    sources: [
+      { label: "README: transports, commands, output and limits", url: "https://github.com/DarkSoulEngineer/modbus/blob/2db3e66f30ab94ba396d30744bae6e0c43e1a212/README.md" },
+      { label: "Project source tree at reviewed commit", url: "https://github.com/DarkSoulEngineer/modbus/tree/2db3e66f30ab94ba396d30744bae6e0c43e1a212/src" },
+    ],
+    license: "https://opensource.org/license/mit",
+  },
+  {
+    projectId: 8,
+    slug: "rtsp-to-http",
+    title: "RTSP_TO_HTTP: a lab camera stream on a smart TV",
+    metaTitle: "RTSP to HTTP: HiveHack Camera Streaming Lab",
+    description: "HiveHack @ CyberSea walkthrough: authorized LAN reconnaissance, RTSP credential audit, FFmpeg HLS conversion and browser playback on a Samsung smart TV.",
+    reviewedAt: "2026-11-15",
+    problem: [
+      "The HiveHack room at CyberSea included a router, an IP camera and an older Samsung smart TV. The task was to get the camera feed onto the TV, which had a browser but no native RTSP support.",
+      "The camera exposed RTSP on its default port and accepted default credentials. That made the challenge a lesson in discovery and configuration, not a sophisticated exploit. The remaining problem was compatibility: RTSP is not something the TV browser can play, so the stream needed conversion and an HTTP delivery path.",
+      "RTSP_TO_HTTP packages that path: a credential-audit script for the authorized lab camera, an FFmpeg pipeline that turns RTSP into HLS, and a Python server that makes the playlist and segments available to a browser.",
+    ],
+    architecture: [
+      { title: "Challenge LAN", description: "A wired Ethernet connection to the HiveHack router, with the camera and smart TV on the same local network." },
+      { title: "RTSP discovery and access", description: "Scan for TCP port 554, then test default credentials against the lab camera." },
+      { title: "FFmpeg HLS bridge", description: "Read the authenticated RTSP stream and transcode it into a playlist and short .ts segments." },
+      { title: "Python HTTP server", description: "Serve the player, playlist and segments on port 8000 with HLS MIME types." },
+      { title: "Samsung TV browser", description: "Open the server URL on the TV and play the HLS stream without native RTSP support." },
+    ],
+    architectureCaption: "The camera stream never reaches the TV directly. FFmpeg turns RTSP into HLS files, and the TV browser fetches them over HTTP. The bridge adds compatibility, not authentication.",
+    walkthrough: [
+      {
+        title: "Find the camera on the LAN",
+        description: "The challenge provided physical access to the router, camera and TV, so I used a wired connection instead of attacking Wi-Fi. A scan limited to the standard RTSP port was enough to locate the camera.",
+        commands: ["nmap -p 554 192.168.1.0/24"],
+      },
+      {
+        title: "Audit the RTSP credentials",
+        description: "The camera accepted default credentials. rtsp_crack.py drives ffmpeg with a short read timeout and classifies the result from the error output. It is a lab helper for an authorized device, not a general-purpose attack tool.",
+        commands: ["python3 crack/rtsp_crack.py --target CAMERA_IP --userlist crack/users.txt --passlist crack/passwords.txt --path stream1"],
+      },
+      {
+        title: "Verify the stream",
+        description: "Before changing formats, I opened the RTSP URL in VLC and ffplay to confirm that the credentials worked and the live feed was playable.",
+        commands: ['ffplay "rtsp://USER:PASSWORD@CAMERA_IP:554/stream1"'],
+      },
+      {
+        title: "Convert RTSP to HLS",
+        description: "live_stream.sh loads the camera settings from .env, removes old segments, and runs FFmpeg with 1920x1080 output, H.264 at 25 fps, a 1 Mbps target, CRF 31, AAC audio and five-second HLS segments.",
+        commands: ["bash live_stream.sh"],
+      },
+      {
+        title: "Serve the playlist over HTTP",
+        description: "server.py serves the project directory on port 8000, registers the HLS MIME types and prints the LAN address to open on another device.",
+        commands: ["python server.py", "http://LOCAL_IP:8000"],
+      },
+      {
+        title: "Play it on the TV",
+        description: "The Samsung TV browser loaded the player page and played the HLS stream. Pause and play worked; the goal was live display rather than a full media interface.",
+      },
+    ],
+    implementation: [
+      "rtsp_crack.py runs ffmpeg with -rtsp_transport tcp, a three-second read and a ten-second process timeout, then classifies the result from ffmpeg stderr. The repository includes small lab username and password lists for the challenge.",
+      "live_stream.sh and live_stream.bat wrap the same FFmpeg invocation. The shell version deletes old .ts files before starting and sources the camera settings from .env.",
+      "server.py subclasses SimpleHTTPRequestHandler to add application/x-mpegURL and video/MP2T MIME types, plus a permissive Access-Control-Allow-Origin header.",
+      "index.html is a minimal browser player for the generated playlist. The TV never connects to the RTSP source; it only requests HLS files from the Python server.",
+    ],
+    securityTakeaways: [
+      "Default credentials and an exposed RTSP port were enough to reach the camera feed. Change defaults, disable unused services and keep surveillance devices on a restricted network segment.",
+      "The bridge inherits the source's weaknesses. FFmpeg reads a plaintext RTSP stream, and the demo HTTP server serves the result without authentication or TLS.",
+      "The server allows any origin and prints its LAN address for convenience. That is acceptable on an isolated challenge network, not on a shared or public one.",
+      "The sample .env contains challenge credentials, and live_stream.sh writes the RTSP URL to the terminal. For real use, keep secrets in an untracked file and avoid writing them to logs.",
+    ],
+    limitations: "This was a CTF-style challenge, not a production deployment. The camera, router and TV were provided for the HiveHack room, and the workflow was not tested against arbitrary devices. The FFmpeg settings trade image quality and CPU for compatibility. server.py is a teaching server, not a hardened media service, and this page does not host a live feed or expose credentials.",
+    sources: [
+      { label: "HiveHack walkthrough: IoT challenge, RTSP to HTTP", url: "https://www.hivehack.tech/post/iot-hacking-challenge-walkthrough-rtsp-to-http" },
+      { label: "README: workflow, configuration and usage", url: "https://github.com/DarkSoulEngineer/RTSP_TO_HTTP/blob/106fb39566c37d1be19102b9fdf4171dba1ff7d9/readme.md" },
+      { label: "Python HTTP server at reviewed commit", url: "https://github.com/DarkSoulEngineer/RTSP_TO_HTTP/blob/106fb39566c37d1be19102b9fdf4171dba1ff7d9/server.py" },
+      { label: "FFmpeg launcher at reviewed commit", url: "https://github.com/DarkSoulEngineer/RTSP_TO_HTTP/blob/106fb39566c37d1be19102b9fdf4171dba1ff7d9/live_stream.sh" },
+      { label: "RTSP credential-audit script at reviewed commit", url: "https://github.com/DarkSoulEngineer/RTSP_TO_HTTP/blob/106fb39566c37d1be19102b9fdf4171dba1ff7d9/crack/rtsp_crack.py" },
+    ],
+  },
+];
+
+export function getProjectCaseStudy(slug: string): ProjectCaseStudy | undefined {
+  return PROJECT_CASE_STUDIES.find((study) => study.slug === slug);
+}
