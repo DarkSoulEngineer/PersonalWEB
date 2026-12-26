@@ -1,15 +1,15 @@
 {
   "photo": "/images/me.webp",
   "title": "Penetration Tester · Telecom R&D · RF & Embedded Systems",
-  "summary": "Penetration tester working across offensive security, telecom R&D and RF/embedded systems. Delivers penetration tests and security assessments for internal and external clients at Arvato Systems Romania, from scoping through reporting and remediation advice, and builds Python and JavaScript tooling for the OpenScape 4000 platform at Mitel Networks Romania. Conducted a vulnerability assessment for the Regional Brasov Hospital through the Google.org Cybersecurity Seminars programme, develops open-source RF and embedded projects, mentored high-school students at InfoTRON and is active in the Brasov cybersecurity community. Completing a Telecommunications degree at Transilvania University of Brasov.",
+  "summary": "Penetration tester working across offensive security, telecom R&D and RF/embedded systems. Delivers penetration tests and security assessments for internal and external clients at Arvato Systems Romania, from scoping through reporting and remediation advice, and builds Python and JavaScript tooling for the OpenScape 4000 platform at Mitel Networks Romania. Selected for the Google.org Cybersecurity Seminars programme, develops open-source RF and embedded projects, mentored high-school students at InfoTRON and is active in the Brasov cybersecurity community. Completing a Telecommunications degree at Transilvania University of Brasov.",
   "summaryShort": "Penetration tester across offensive security, telecom R&D and RF/embedded systems. Penetration testing for internal and external clients at Arvato Systems Romania, OpenScape 4000 tooling at Mitel Networks Romania.",
   "contact": {
     "email": "milchiscatalin@gmail.com"
   },
   "highlights": [
     {
-      "label": "Healthcare security",
-      "text": "Vulnerability assessment for the Regional Brasov Hospital, Google.org Cybersecurity Seminars (Oct 2025).",
+      "label": "Google.org programme",
+      "text": "Selected for the Google.org Cybersecurity Seminars programme, run with Virtual Routes at Transilvania University of Brașov (Oct 2025).",
       "sources": [
         "achievements:12"
       ]
@@ -204,8 +204,8 @@
   "achievements": [
     {
       "id": 12,
-      "title": "Google.org Cybersecurity Seminars: vulnerability assessment for Regional Brasov Hospital",
-      "description": "Selected for the Google.org Cybersecurity Seminars programme, run in collaboration with Virtual Routes at Transilvania University of Brasov, in which trained students deliver security services to local organisations. Conducted a vulnerability assessment for the Regional Brasov Hospital.",
+      "title": "Google.org Cybersecurity Seminars programme",
+      "description": "Selected for the Google.org Cybersecurity Seminars programme, run in collaboration with Virtual Routes at Transilvania University of Brasov, in which trained students deliver security services to local organisations.",
       "date": "2025-10-07",
       "category": "Programme",
       "url": "https://virtual-routes.org/university/transilvania-university-of-brasov-university-of-west-timisoara-ro/",

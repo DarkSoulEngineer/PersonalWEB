@@ -105,7 +105,7 @@ export default function ServicesPage() {
 
   // Background facts come from cv.json and the case studies so this page cannot drift from the CV.
   const pentestRole = required(experience.find((item) => item.id === "arvato"), "Arvato experience");
-  const hospital = required(achievements.find((item) => item.id === 12), "hospital assessment achievement");
+  const seminars = required(achievements.find((item) => item.id === 12), "Google.org Cybersecurity Seminars achievement");
   const rtsp = required(PROJECT_CASE_STUDIES.find((study) => study.slug === "rtsp-to-http"), "RTSP case study");
   const tools = required(skillGroups.find((group) => group.group === "Security tools"), "security tools group");
 
@@ -167,11 +167,11 @@ export default function ServicesPage() {
                 <p>{pentestRole.points[0]}</p>
               </li>
               <li>
-                <h3>Healthcare vulnerability assessment</h3>
+                <h3>Google.org Cybersecurity Seminars</h3>
                 <p>
-                  {hospital.description}{" "}
-                  {hospital.url && (
-                    <a href={hospital.url} target="_blank" rel="noopener noreferrer">About the programme</a>
+                  {seminars.description}{" "}
+                  {seminars.url && (
+                    <a href={seminars.url} target="_blank" rel="noopener noreferrer">About the programme</a>
                   )}
                 </p>
               </li>
