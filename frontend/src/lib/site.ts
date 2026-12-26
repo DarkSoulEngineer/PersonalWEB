@@ -15,7 +15,7 @@ export const SITE_NAME = "Cătălin Milchiș";
 export const SITE_TITLE = `Security Researcher & Penetration Tester | ${SITE_NAME}`;
 export const HOME_HEADING = "Security Researcher & Penetration Tester";
 export const HOME_SUBHEADLINE =
-  "Web/API, OT/ICS, and RF/hardware security. Backed by telecom R&D and low-level engineering in Linux, Python, and embedded systems.";
+  "Offensive security across Web/API, OT/ICS, and RF/hardware targets. Backed by telecom R&D and low-level engineering in Linux, Python, and embedded systems.";
 export const SITE_DESCRIPTION =
   "Cătălin Milchiș is a security researcher and penetration tester in Brașov, Romania, focused on Web/API, OT/ICS, and RF/hardware security, with a telecom R&D and low-level engineering background.";
 
