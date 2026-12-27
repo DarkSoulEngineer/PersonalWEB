@@ -238,7 +238,7 @@ export default function HomeView({
         </section>
       ) : null}
 
-      <div className="wrap home-sections">
+      <div className="wrap home-sections home-sections--end">
         <section id="contact" className="contact" aria-labelledby="contact-title">
           <MediaPanel
             image={{

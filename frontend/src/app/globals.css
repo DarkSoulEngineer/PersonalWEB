@@ -1366,6 +1366,10 @@ body {
       --section-gap: 120px;
     }
   }
+  /* The footer's own top margin separates the last section; padding here would double it. */
+  .home-sections--end {
+    padding-bottom: 0;
+  }
   .area-grid,
   .work-grid,
   .post-grid {
@@ -1560,6 +1564,9 @@ body {
   .contact__photo {
     width: 100%;
     max-width: 30rem;
+  }
+  .contact__photo .media__backdrop::after {
+    content: none;
   }
   @container page (min-width: 1000px) {
     .contact {
