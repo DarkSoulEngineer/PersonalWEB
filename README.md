@@ -5,10 +5,6 @@
 ![Next.js](https://img.shields.io/badge/Next.js-16-black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-React%2019-3178c6)
 
-<p align="center">
-  <img src="images/home-dark.png" alt="Site home page in dark theme" width="900">
-</p>
-
 ## Table of Contents
 
 - [Overview](#overview)
@@ -16,7 +12,6 @@
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Usage](#usage)
-- [Screenshots](#screenshots)
 - [Authoring Content](#authoring-content)
 - [Related Links](#related-links)
 - [License](#license)
@@ -67,22 +62,6 @@ before building.
 
 To export the CV as PDF, use the print button on `/cv`: A4, 100% scale,
 browser headers and footers disabled.
-
-## Screenshots
-
-Articles archive and project index:
-
-![Articles](images/articles.png)
-
-![Projects](images/projects.png)
-
-CV page:
-
-![CV](images/cv.png)
-
-Light theme:
-
-![Home in light theme](images/home-light.png)
 
 ## Authoring Content
 

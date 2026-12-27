@@ -242,14 +242,13 @@ export default function HomeView({
         <section id="contact" className="contact" aria-labelledby="contact-title">
           <MediaPanel
             image={{
-              src: "/images/me-park-portrait.jpg",
-              alt: `${profile.name} wearing sunglasses at a table in a park`,
-              width: 739,
-              height: 1600,
-              position: "50% 30%",
+              src: "/images/me.webp",
+              alt: `Portrait of ${profile.name} in a black hoodie`,
+              width: 1080,
+              height: 928,
             }}
             ratio="portrait"
-            caption={SITE_NAME}
+            frame="cutout"
             className="contact__photo"
           />
           <div className="contact__body">

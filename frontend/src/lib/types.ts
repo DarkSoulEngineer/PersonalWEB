@@ -37,7 +37,6 @@ export interface Profile {
   name: string;
   aliases: string[];
   photo: string;
-  avatar: string;
   jobTitle: string;
   headline: string;
   location: string;

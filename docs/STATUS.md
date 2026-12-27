@@ -14,14 +14,11 @@ Updated: 2026-12-22
   stacked layout below a 1000px container. Skills marquee (profile.skills) under the hero.
 
 - Area card photos (2026-12-26): cybersecurity = public/images/laptop_me.webp (864x1152),
-  RF & embedded = public/images/rfuzz.webp (1344x756). me-coding-session.jpg and rf-antenna-lab.jpg
-  are now unused (files kept).
-- Home: hero with SignalRibbon (canvas wave), theme-aware; focus cards with the owner's photos
-  in public/images (cybersecurity: me-coding-session.jpg, telecom: telecom-tower.jpg,
-  RF: rf-antenna-lab.jpg); contact block uses me-park-portrait.jpg. Project cards (home, /projects, case studies)
-  are text-only: the line illustrations were removed as too generic. Unused in public/images: me-cafe.jpg,
-  me-rf-stand.jpg, rfuzz-device.jpg, u2-cut-me-cybersecurity-tight.webp (cutout alpha is
-  clipped flat on the right and bottom, so it reads badly in the cutout frame).
+  RF & embedded = public/images/rfuzz.webp (1344x756).
+- Home: hero with SignalRibbon (canvas wave), theme-aware; telecom card uses telecom-tower.jpg;
+  contact block and CV header use public/images/me.webp (1080x928 cutout, alpha). Project cards (home, /projects, case studies)
+  are text-only: the line illustrations were removed as too generic.
+- Assets (2026-12-27): unused images removed from public/ and the root images/ folder.
 
 ## Last verified
 - npm run lint: 0 | npx tsc --noEmit: 0 | npm test: 25/25 pass
